@@ -1,0 +1,79 @@
+.banner {
+  position: relative;
+  width: 100%;
+  min-height: 167vh;
+  padding: 0;
+  overflow: hidden;
+  transition: 0.5s;
+  background: #000;
+}
+
+.banner::after {
+  position: absolute;
+  content: '';
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+.banner .movie {
+  position: relative;
+  width: 100%;
+  min-height: 135vh; /* Isse content pura screen cover karega */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Content center mein rahega */
+  padding: 100px 80px;
+  
+}
+
+.bgImg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: 1s;
+}
+
+.bgImg.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Swiper Container Styling */
+.movie-swiper-container {
+  position: absolute;
+  bottom: 50px; /* Swiper ko bottom se thoda upar rakha hai */
+  left: 0;
+  width: 100%;
+  z-index: 2000; /* Taake har cheez ke upar rahe */
+  padding: 0 80px;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 991px) {
+  .banner .movie {
+    padding: 100px 20px;
+    justify-content: flex-start; /* Mobile pe top se start hoga */
+  }
+
+  .banner .row {
+    text-align: center;
+    width: 100%;
+  }
+
+  .movie-swiper-container {
+    bottom: 20px;
+    padding: 0 20px;
+  }
+}

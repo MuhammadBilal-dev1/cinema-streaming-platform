@@ -1,0 +1,203 @@
+header{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 50px;
+  transition: 0.5s;
+  z-index: 10000;
+}
+
+header.scrolled{
+  background: rgba(0, 0, 0, 0.6);
+  border-bottom: 2px solid var(--primary);
+  border-image: linear-gradient(90deg, transparent, var(--primary), transparent)30;
+  backdrop-filter: blur(20px);
+  padding: 10px 100px;
+}
+
+.logo{
+  font-family: "Racing Sans One", cursive;
+  font-size: 35px;
+  color: #ffff;
+  letter-spacing: 2px;
+  font-weight: 800px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.nav{
+  display: flex;
+}
+
+/* Purani desktop settings ko thoda adjust karo */
+header {
+  padding: 10px 50px; /* Padding kam kardi taake space mile */
+}
+
+/* Mobile ke liye Media Query */
+@media (max-width: 991px) {
+  header {
+    padding: 10px 20px;
+  }
+
+  .nav {
+    position: fixed;
+    top: 0;
+    right: -100%; /* Shuru mein screen se bahar */
+    width: 300px;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: 0.5s;
+    z-index: 999;
+  }
+
+  /* Jab menu open hoga */
+  .nav.active {
+    right: 0;
+  }
+
+  .nav li {
+    margin: 20px 0;
+  }
+
+  /* Search aur Button ko mobile par adjust karna */
+  header .search { 
+    display: none; /* Mobile par search ko chhupa sakte hain ya chota kar sakte hain */
+  }
+}
+
+/* Hamburger Icon ki styling */
+.menu-icon {
+  display: none;
+  font-size: 35px;
+  color: #fff;
+  cursor: pointer;
+  z-index: 10001;
+}
+
+/* Header container ki default padding choti screen par mazeed kam karain */
+/* Media query ki limit 991 se barha kar 1024 kar di */
+@media (max-width: 1024px) {
+  header {
+    padding: 10px 20px;
+    justify-content: space-between;
+  }
+
+  /* Nav menu ko iPad par bhi chhupao */
+  .nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 300px;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.95);
+    flex-direction: column;
+    z-index: 999;
+  }
+
+  .nav.active {
+    right: 0;
+  }
+
+  /* Search bar ko iPad par chhupao taake jagah banay */
+  header .search {
+    display: none;
+  }
+
+  /* Hamburger aur Button ko sath rakhnay ke liye */
+  .header-btns {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .menu-icon {
+    display: block; /* iPad par bhi nazar ayega */
+    font-size: 35px;
+    color: #fff;
+    cursor: pointer;
+    z-index: 10001; /* Isay nav se hamesha upar hona chahiye */
+    position: relative;
+  }
+}
+
+/* Media query iPad Pro aur usse choti screens ke liye */
+@media (max-width: 1100px) {
+  header {
+    padding: 10px 30px;
+    justify-content: space-between;
+  }
+
+  /* Saari nav links chhup jayengi */
+  .nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 300px;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.98);
+    flex-direction: column;
+    justify-content: flex-start; /* Links ko upar se shuru karo */
+    align-items: flex-start;    /* Links ko left se align karo */
+    padding: 100px 40px;        /* Upar se space do taake 'X' icon ki jagah bane */
+    z-index: 999;
+    transition: 0.4s;
+  }
+
+  .nav li {
+    margin: 15px 0; /* Links ke darmiyan gap */
+    width: 100%;    /* Taake hover poori line pe aaye */
+  }
+
+  .nav li a {
+    font-size: 20px;
+    letter-spacing: 2px;
+  }
+
+  .nav.active {
+    right: 0;
+  }
+
+  /* iPad par search bar aksar jagah gher leta hai, isay hide kar dain */
+  .search-container {
+    display: none;
+  }
+
+  /* Button aur Menu ko right side par chipkanay ke liye */
+  .header-btns {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .menu-icon {
+    display: block; /* Hamburger activate */
+  }
+
+  /* Jab active ho to icon ko sidebar ke andar 'X' ban kar dikhna chahiye */
+  .nav.active ~ .header-btns .menu-icon {
+    position: fixed;
+    top: 25px;
+    right: 30px;
+  }
+}
+
+/* Mobile ke liye mazeed chota adjustment */
+@media (max-width: 480px) {
+  .logo {
+    font-size: 25px;
+  }
+  
+  /* Mobile par Sign In button ka sirf icon dikhana hai ya text chota karna hai */
+  .header-btns button span {
+    display: none; /* Agar button component mein span hai toh text chhup jaye ga */
+  }
+}

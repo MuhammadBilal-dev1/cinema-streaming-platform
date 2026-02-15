@@ -1,0 +1,50 @@
+/* Blogs Section Base */
+.blogs-section {
+  padding: 100px 0;
+  background-color: #000; /* Dark theme */
+  min-height: 100vh;
+  color: #fff;
+}
+
+.section-title {
+  font-size: 32px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  padding-bottom: 15px;
+  color: #fff;
+}
+
+/* Red line under "Our Blog" */
+.section-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 60px;
+  background-color: #ff3700; /* Aapka primary color */
+}
+
+/* Grid spacing for cards */
+.blog-col {
+  margin-bottom: 30px;
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 768px) {
+  .blogs-section {
+    padding: 60px 20px;
+  }
+  
+  .section-title {
+    font-size: 24px;
+    text-align: center;
+  }
+
+  .section-title::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
